@@ -72,9 +72,12 @@ configure_file(
 find_package(YamlCpp REQUIRED 0.6.3)
 
 include(FetchContent)
+# jsd EL1259 driver lives in the mat-kie fork (el1259 branch), not nasa-jpl.
+# A -DFETCHCONTENT_SOURCE_DIR_JSD (set by fcat when a local deps/jsd checkout
+# exists) overrides this and is used instead.
 FetchContent_Declare(jsd
-    GIT_REPOSITORY https://github.com/nasa-jpl/jsd.git
-    GIT_TAG v3.1.8
+    GIT_REPOSITORY https://github.com/mat-kie/jsd.git
+    GIT_TAG el1259
     )
 FetchContent_MakeAvailable(jsd)
 
