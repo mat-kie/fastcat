@@ -87,6 +87,9 @@ buses:
     - device_class: El2124
       name: el2124_1
 
+    - device_class: El1259
+      name: el1259_1
+
     - device_class: El3208
       name: el3208_1
       element:         [PT100, NI100, PT100, PT100, PT100, PT100, OHMS1024, NOT_CONNECTED]

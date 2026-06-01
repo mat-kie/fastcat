@@ -33,6 +33,8 @@
 #include "fastcat/jsd/egd_offline.h"
 #include "fastcat/jsd/el1008.h"
 #include "fastcat/jsd/el1008_offline.h"
+#include "fastcat/jsd/el1259.h"
+#include "fastcat/jsd/el1259_offline.h"
 #include "fastcat/jsd/el2124.h"
 #include "fastcat/jsd/el2124_offline.h"
 #include "fastcat/jsd/el2809.h"
@@ -508,6 +510,9 @@ bool fastcat::Manager::ConfigJSDBusFromYaml(const YAML::Node& node,
     } else if (0 == device_class.compare("El1008")) {
       device = std::make_shared<El1008>();
 
+    } else if (0 == device_class.compare("El1259")) {
+      device = std::make_shared<El1259>();
+
     } else if (0 == device_class.compare("El3104")) {
       device = std::make_shared<El3104>();
 
@@ -768,7 +773,10 @@ bool fastcat::Manager::ConfigOfflineBusFromYaml(const YAML::Node& node,
 
     } else if (0 == device_class.compare("El1008")) {
       device = std::make_shared<El1008Offline>();
-    
+
+    } else if (0 == device_class.compare("El1259")) {
+      device = std::make_shared<El1259Offline>();
+
     } else if (0 == device_class.compare("El5042")) {
       device = std::make_shared<El5042Offline>();
 

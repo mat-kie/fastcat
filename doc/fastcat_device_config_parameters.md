@@ -10,6 +10,7 @@ For every `JSD Device` there is an `Offline Device` to emulate the behavior of t
 | GoldActuator     | Elmo          | Elmo Gold derived Actuator controller     |
 | Egd              | Elmo          | Elmo Gold Drive                           |
 | El1008           | Beckhoff      | 8-channel 24v Digital Input               |
+| El1259           | Beckhoff      | 8-channel DI + 8-channel DO (plain mode)  |
 | El3208           | Beckhoff      | 8-channel RTD Input                       |
 | El3162           | Beckhoff      | 2-channel 0-10v SE Analog Input           |
 | El3602           | Beckhoff      | 2-channel +/-10v Diff. Analog Input       |
@@ -380,6 +381,26 @@ Allowable `element` values (See the EL3208 Beckhoff Manual `0x80n0:19` Data Obje
 ``` yaml
 - device_class: El1008
   name: el1008_1
+```
+
+## El1259 (8-channel 24v Digital Input + 8-channel 24v Digital Output)
+
+The El1259 is a Beckhoff multi-timestamp terminal. fastcat drives it in a plain
+digital-IO mode: the driver reassigns the process data to the minimal
+per-channel PDOs and enables manual output during startup, exposing 8 digital
+input levels and 8 digital output levels (timestamps/oversampling are not
+surfaced).
+
+**The El1259 device has no configuration parameters**
+
+State exposes `input_ch1..8` and `output_ch1..8`. Outputs are commanded with the
+`el1259_write_channel` / `el1259_write_all_channels` commands (channels 1-8).
+
+#### Example
+
+``` yaml
+- device_class: El1259
+  name: el1259_1
 ```
 
 ## El3602 (2-channel +/-10v Diff. Analog Input)

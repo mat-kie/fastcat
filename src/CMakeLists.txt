@@ -83,6 +83,7 @@ add_library(fastcat STATIC
     jsd/el4102.cc
     jsd/el3162.cc
     jsd/el1008.cc
+    jsd/el1259.cc
     jsd/el3104.cc
     jsd/el3202.cc
     jsd/el3314.cc
@@ -105,6 +106,7 @@ add_library(fastcat STATIC
     jsd/el3602_offline.cc
     jsd/el3162_offline.cc
     jsd/el1008_offline.cc
+    jsd/el1259_offline.cc
     jsd/el3104_offline.cc
     jsd/el3202_offline.cc
     jsd/el3314_offline.cc
