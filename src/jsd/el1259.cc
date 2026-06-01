@@ -36,6 +36,14 @@ bool fastcat::El1259::ConfigFromYamlCommon(const YAML::Node& node)
   jsd_slave_config_.driver_type          = JSD_DRIVER_TYPE_EL1259;
   snprintf(jsd_slave_config_.name, JSD_NAME_LEN, "%s", name_.c_str());
 
+  // The EL1259 declares only a DC-Synchron OpMode in its ESI, so SYNC0 must be
+  // active for the PreOp->SafeOp transition. loop_period_ (seconds) is set by
+  // Manager::SetLoopPeriod() before ConfigFromYaml() runs, so it is valid here.
+  jsd_slave_config_.dc_sync0_enable   = true;
+  jsd_slave_config_.dc_sync0_cycle_ns =
+      (loop_period_ > 0.0) ? (uint32_t)(1.0e9 * loop_period_) : 1000000;
+  jsd_slave_config_.dc_sync0_shift_ns = 0;
+
   return true;
 }
 
